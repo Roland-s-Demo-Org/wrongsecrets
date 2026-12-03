@@ -23,7 +23,14 @@ RUN echo "2vars"
 RUN echo "$ARG_BASED_PASSWORD"
 RUN echo "$argBasedPassword"
 
-RUN apk add --no-cache libstdc++ icu-libs
+RUN apk add --no-cache libstdc++ icu-libs curl
+
+# Install Aikido Zen firewall agent
+RUN mkdir -p /opt/zen && \
+    curl -L -o /tmp/zen.tar.gz https://github.com/AikidoSec/firewall-java/releases/download/1.1.32/zen.tar.gz && \
+    tar -xzf /tmp/zen.tar.gz -C /opt/zen && \
+    rm /tmp/zen.tar.gz && \
+    chmod -R a+rwX /opt/zen
 
 # Create the /var/run/secrets2 directory
 RUN mkdir -p /var/run/secrets2
@@ -63,4 +70,4 @@ RUN rm -rf /var/run/secrets/kubernetes.io
 RUN adduser -u 2000 -D wrongsecrets
 USER wrongsecrets
 
-CMD java -jar -XX:SharedArchiveFile=application.jsa -Dspring.profiles.active=$(echo ${SPRING_PROFILES_ACTIVE}) -Dspringdoc.swagger-ui.enabled=${SPRINGDOC_UI} -Dspringdoc.api-docs.enabled=${SPRINGDOC_DOC} -D application.jar
+CMD java -javaagent:/opt/zen/agent.jar -jar -XX:SharedArchiveFile=application.jsa -Dspring.profiles.active=$(echo ${SPRING_PROFILES_ACTIVE}) -Dspringdoc.swagger-ui.enabled=${SPRINGDOC_UI} -Dspringdoc.api-docs.enabled=${SPRINGDOC_DOC} -D application.jar
