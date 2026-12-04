@@ -5,7 +5,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>3.3.5</version>
+    <version>4.0.8</version>
     <!-- lookup parent from repository -->
   </parent>
 
@@ -48,14 +48,17 @@
     <asciidoctorj.version>3.0.0</asciidoctorj.version>
     <aws.sdk.version>2.30.4</aws.sdk.version>
     <bootstrap.version>5.3.3</bootstrap.version>
-    <com.azure.spring.version>5.19.0</com.azure.spring.version>
-    <cyclonedx.core.version>9.1.0</cyclonedx.core.version>
+    <com.azure.spring.version>7.0.0</com.azure.spring.version>
+    <cyclonedx.core.version>11.0.1</cyclonedx.core.version>
     <datatables.version>2.1.8</datatables.version>
     <dependency-check-maven.version>11.1.1</dependency-check-maven.version>
     <gatling-maven-plugin.version>4.12.2</gatling-maven-plugin.version>
     <gatling.version>3.13.1</gatling.version>
-    <gcp.sdk.version>5.8.0</gcp.sdk.version>
+    <gcp.sdk.version>8.0.1</gcp.sdk.version>
     <github.button.version>2.14.1</github.button.version>
+    <httpcore5.version>5.4.3</httpcore5.version>
+    <jackson-2-bom.version>2.21.7</jackson-2-bom.version>
+    <jackson-bom.version>3.1.7</jackson-bom.version>
     <java.version>23</java.version>
     <jquery.version>3.7.1</jquery.version>
     <jruby.version>9.4.9.0</jruby.version>
@@ -63,13 +66,14 @@
     <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
     <maven.compiler.proc>full</maven.compiler.proc>
     <maven.compiler.target>23</maven.compiler.target>
-    <spring.cloud-version>2023.0.5</spring.cloud-version>
-    <spring.security.version>6.2.3</spring.security.version>
-    <system-stubs-jupiter.version>2.1.7</system-stubs-jupiter.version>
-    <thymeleaf-extras-springsecurity6.version>3.1.3.RELEASE</thymeleaf-extras-springsecurity6.version>
-    <thymeleaf.layout.version>3.3.0</thymeleaf.layout.version>
     <org-apache-maven.maven-compat.version>3.8.1</org-apache-maven.maven-compat.version>
     <org-apache-maven.maven-core.version>3.8.1</org-apache-maven.maven-core.version>
+    <spring.cloud-version>2025.1.5</spring.cloud-version>
+    <spring.security.version>6.2.3</spring.security.version>
+    <system-stubs-jupiter.version>2.1.7</system-stubs-jupiter.version>
+    <thymeleaf-extras-springsecurity6.version>3.1.5.RELEASE</thymeleaf-extras-springsecurity6.version>
+    <thymeleaf.layout.version>3.3.0</thymeleaf.layout.version>
+    <tomcat.version>11.0.25</tomcat.version>
   </properties>
 
   <dependencyManagement>
@@ -110,6 +114,41 @@
         <groupId>org.apache.maven</groupId>
         <artifactId>maven-core</artifactId>
         <version>${org-apache-maven.maven-core.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.bouncycastle</groupId>
+        <artifactId>bcprov-jdk18on</artifactId>
+        <version>1.85</version>
+      </dependency>
+      <dependency>
+        <groupId>org.bouncycastle</groupId>
+        <artifactId>bcpg-jdk18on</artifactId>
+        <version>1.84</version>
+      </dependency>
+      <dependency>
+        <groupId>commons-beanutils</groupId>
+        <artifactId>commons-beanutils</artifactId>
+        <version>1.11.0</version>
+      </dependency>
+      <dependency>
+        <groupId>org.codehaus.plexus</groupId>
+        <artifactId>plexus-utils</artifactId>
+        <version>4.0.3</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.maven.shared</groupId>
+        <artifactId>maven-shared-utils</artifactId>
+        <version>3.3.3</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.qpid</groupId>
+        <artifactId>proton-j</artifactId>
+        <version>0.35.0</version>
+      </dependency>
+      <dependency>
+        <groupId>org.jsoup</groupId>
+        <artifactId>jsoup</artifactId>
+        <version>1.23.2</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
@@ -165,17 +204,16 @@
     </dependency>
     <dependency>
       <groupId>org.testcontainers</groupId>
-      <artifactId>vault</artifactId>
+      <artifactId>testcontainers-vault</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>org.testcontainers</groupId>
-      <artifactId>junit-jupiter</artifactId>
+      <artifactId>testcontainers-junit-jupiter</artifactId>
     </dependency>
     <dependency>
       <groupId>org.testcontainers</groupId>
       <artifactId>testcontainers</artifactId>
-      <version>1.20.4</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -252,7 +290,7 @@
     <dependency>
       <groupId>org.springdoc</groupId>
       <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-      <version>2.6.0</version>
+      <version>3.0.3</version>
     </dependency>
     <dependency>
       <groupId>com.azure.spring</groupId>
@@ -262,6 +300,12 @@
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-webmvc-test</artifactId>
       <scope>test</scope>
     </dependency>
 
@@ -311,7 +355,7 @@
     <dependency>
       <groupId>org.springframework.vault</groupId>
       <artifactId>spring-vault-core</artifactId>
-      <version>3.1.2</version>
+      <version>4.0.5</version>
     </dependency>
   </dependencies>
 
@@ -555,8 +599,8 @@
               <includes>
                 <include>.gitignore</include>
               </includes>
-              <trimTrailingWhitespace/>
-              <endWithNewline/>
+              <trimTrailingWhitespace></trimTrailingWhitespace>
+              <endWithNewline></endWithNewline>
               <indent>
                 <tabs>true</tabs>
                 <spacesPerTab>4</spacesPerTab>
@@ -568,7 +612,7 @@
               <include>src/main/java/**/*.java</include>
               <include>src/test/java/**/*.java</include>
             </includes>
-            <removeUnusedImports/>
+            <removeUnusedImports></removeUnusedImports>
             <googleJavaFormat>
               <style>GOOGLE</style>
               <reflowLongStrings>true</reflowLongStrings>
@@ -636,7 +680,7 @@
         </os>
       </activation>
       <properties>
-        <script.extension/>
+        <script.extension></script.extension>
       </properties>
     </profile>
   </profiles>
