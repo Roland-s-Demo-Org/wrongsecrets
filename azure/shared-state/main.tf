@@ -49,6 +49,7 @@ resource "azurerm_storage_account" "account" {
   location                 = azurerm_resource_group.default.location
   account_tier             = "Standard"
   account_replication_type = "LRS"
+  min_tls_version          = "TLS1_2"
 }
 
 
