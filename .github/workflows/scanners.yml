@@ -12,7 +12,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: TruffleHog OSS
-        uses: trufflesecurity/trufflehog@main
+        uses: trufflesecurity/trufflehog@f0e85943d890fd2dd7752fa050cad4749bf4a954 # main
         with:
           path: ./
           base: experiment-bed
