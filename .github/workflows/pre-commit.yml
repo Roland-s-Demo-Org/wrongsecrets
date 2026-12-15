@@ -51,12 +51,15 @@ jobs:
       - name: Setup Terraform docs
         run: |
           wget https://github.com/terraform-docs/terraform-docs/releases/download/${{env.TF_DOCS_VERSION}}/terraform-docs-${{env.TF_DOCS_VERSION}}-linux-amd64.tar.gz -O terraform_docs.tar.gz
+          echo "dd741a0ece81059a478684b414d95d72b8b74fa58f50ac4036b4e8b56130d64b  terraform_docs.tar.gz" | sha256sum -c -
           tar -zxvf terraform_docs.tar.gz terraform-docs
           chmod +x terraform-docs
           mv terraform-docs /usr/local/bin/
       - name: Setup trivy
         run: |
           wget https://github.com/aquasecurity/trivy/releases/download/v${{env.TRIVY_VERSION}}/trivy_${{env.TRIVY_VERSION}}_Linux-64bit.deb
+          # ACTION REQUIRED: replace the placeholder with the real SHA-256 checksum of the trivy .deb for this version
+          echo "<TRIVY_DEB_SHA256_PLACEHOLDER>  trivy_${{env.TRIVY_VERSION}}_Linux-64bit.deb" | sha256sum -c -
           sudo dpkg -i trivy_${{env.TRIVY_VERSION}}_Linux-64bit.deb
       - name: Pre-commit checks
         uses: pre-commit/action@v3.0.1
